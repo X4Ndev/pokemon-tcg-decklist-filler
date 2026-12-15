@@ -1,8 +1,8 @@
-# Pokémon TCG Deck List Filler
+# DeckListo — Pokémon TCG
 
-**Versión 0.5.0 — Fase 5: preparación de publicación.**
+**Versión 0.5.1 — Identidad visual DeckListo.**
 
-Aplicación web estática para rellenar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista pegada.
+**DeckListo** es una aplicación web estática para preparar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista pegada.\n\n*Tu mazo, listo para el torneo.*\n\nCreado por Alejandro.
 
 ## Estructura
 

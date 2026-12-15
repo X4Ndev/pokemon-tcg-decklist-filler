@@ -1,3 +1,10 @@
+## v0.5.1 — Identidad visual DeckListo
+
+- Sustituido el nombre genérico por **DeckListo** en el título de la pestaña y el encabezado.
+- Añadido el lema «Tu mazo, listo para el torneo».
+- Añadida firma discreta «By Alejandro» al pie de la aplicación; se oculta en impresión.
+- No se modificó la lógica de lectura, validación ni exportación.
+
 # Changelog
 
 ## v0.5.0 — Fase 5: preparación de publicación

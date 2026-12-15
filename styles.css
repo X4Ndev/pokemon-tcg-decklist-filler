@@ -19,3 +19,11 @@ canvas{width:min(100%,760px);height:auto;background:#fff;box-shadow:0 3px 18px #
  .preview{display:block!important;width:210mm;height:297mm;margin:0;padding:0;overflow:visible;background:#fff;border:0;border-radius:0;text-align:left}
  canvas{display:block;width:210mm;height:297mm;max-width:none;margin:0;background:#fff;box-shadow:none}
 }
+
+/* Identidad de DeckListo */
+header h1{letter-spacing:.2px}
+header p{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.version{font-size:11px;opacity:.68}
+.site-footer{max-width:1450px;margin:0 auto 18px;padding:0 18px;display:flex;justify-content:flex-end;gap:6px;color:#748094;font-size:11px;letter-spacing:.02em}
+.site-footer span:first-child{font-weight:650;color:#53627a}
+@media print{.site-footer{display:none!important}}
