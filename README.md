@@ -56,3 +56,9 @@ HTML, CSS y JavaScript sin frameworks. El formulario oficial en alta resolución
 ## Aviso
 
 Proyecto independiente, no afiliado a The Pokémon Company International. Los nombres y materiales de Pokémon pertenecen a sus respectivos titulares. El formulario base conserva el aviso de reproducción que aparece en el documento proporcionado.
+
+
+## v0.4.1 — Ajuste de casillas de formato
+- El formato ya no aparece preseleccionado: el usuario debe elegir Standard o Expanded.
+- Corregida la posición de las marcas para centrarlas dentro de las casillas originales del formulario.
+- Se exige seleccionar un formato antes de exportar.
