@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{margin:0;background:#eef1f5;color:#172033;font:15px system-ui,Arial}
+header{background:#172b4d;color:#fff;padding:18px 24px}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;color:#dbe5f4}
+main{max-width:1450px;margin:20px auto;padding:0 18px;display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px}
+.panel{background:white;border:1px solid #d8dee8;border-radius:12px;padding:16px}
+h2{font-size:16px;margin:0 0 12px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;font-weight:650}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid #c7cfdb;border-radius:7px;background:white}
+textarea{height:300px;resize:vertical;font:12px/1.4 ui-monospace,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:8px;padding:10px 13px;font-weight:700;cursor:pointer}.primary{background:#17458e;color:white}.secondary{background:#e8edf5;color:#17345f}
+#status{font-size:12px;color:#475569;min-height:20px;margin-top:10px;white-space:pre-line;line-height:1.45}.preview{background:#dfe4eb;padding:12px;overflow:auto;text-align:center;border-radius:8px}
+canvas{width:min(100%,760px);height:auto;background:#fff;box-shadow:0 3px 18px #0002}.hint{font-size:12px;color:#687386}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{width:210mm;height:297mm;margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,main>.panel:first-child,.panel>h2,.panel>.hint{display:none!important}
+ main{display:block;width:210mm;max-width:none;height:297mm;margin:0;padding:0}
+ main>.panel:last-child{display:block!important;width:210mm;height:297mm;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+ .preview{display:block!important;width:210mm;height:297mm;margin:0;padding:0;overflow:visible;background:#fff;border:0;border-radius:0;text-align:left}
+ canvas{display:block;width:210mm;height:297mm;max-width:none;margin:0;background:#fff;box-shadow:none}
+}

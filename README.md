@@ -1,64 +1,34 @@
 # Pokémon TCG Deck List Filler
 
-**Versión:** v0.4.0 — Fase 4: calidad de exportación
+**Versión 0.5.0 — Fase 5: preparación de publicación.**
 
-Aplicación web independiente para rellenar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista pegada. No requiere instalación ni dependencias externas.
+Aplicación web estática para rellenar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista pegada.
 
-## Uso
+## Estructura
 
-1. Descarga el repositorio y abre `index.html` en un navegador moderno.
-2. Completa los datos del jugador y pega la lista del mazo.
-3. Revisa los mensajes de validación.
-4. Exporta el formulario como PNG o usa Imprimir / Guardar PDF cuando no haya errores.
+- `index.html`: interfaz y formulario.
+- `styles.css`: estilos de pantalla e impresión A4.
+- `app.js`: lectura de listas, validaciones, composición del formulario y exportación.
+- `assets/formulario-oficial-2026.png`: fondo del formulario en 2481 × 3508 px a 300 DPI.
+- `netlify.toml`: configuración de publicación estática desde la raíz.
+- `_headers`: cabeceras básicas de seguridad para Netlify.
 
-La aplicación puede ejecutarse localmente. Los datos del jugador y la lista se procesan en el navegador; no se envían a un servidor.
+## Ejecutar localmente
 
-## Funciones
+Descarga la carpeta completa y abre `index.html` en un navegador moderno. Los archivos deben conservar esta estructura relativa.
 
-### Fase 1 — Lectura de listas
-- Reconoce encabezados con o sin cantidades.
-- Conserva Pokémon en filas independientes, con expansión y número de colección.
-- Detecta números habituales y especiales como `TG05`, `GG12`, `SV049` y códigos promocionales.
-- Agrupa Trainer y Energy por nombre para mostrar las tablas.
-- Informa líneas no reconocidas y Pokémon sin expansión/número identificable.
+## Despliegue en Netlify
 
-### Fase 2 — Tablas
-- Elimina set y número de las filas Trainer/Energy cuando vienen en la exportación.
-- Consolida impresiones repetidas de Trainer/Energy por nombre.
-- Controla los máximos de filas del formulario: 10 Pokémon, 18 Trainer y 4 Energy.
+El proyecto es estático: publica la carpeta raíz del proyecto, donde está `index.html`. No necesita comando de build, funciones serverless, base de datos ni variables de entorno. La configuración está en `netlify.toml` (`publish = "."`).
 
-### Fase 3 — Validaciones
-- Comprueba que el mazo tenga exactamente 60 cartas y que los encabezados coincidan con las cantidades leídas.
-- Aplica el máximo general de 4 copias por nombre, contando impresiones distintas; las Energías Básicas están exentas.
-- Comprueba un máximo total de 1 carta ACE SPEC y 1 Pokémon Radiante.
-- Exige nombre, Player ID y fecha de nacimiento; detecta fechas imposibles o futuras.
-- Sugiere la división de edad según el formulario 2026. Un cambio manual genera una advertencia, no un bloqueo.
+## Privacidad
 
-### Fase 4 — Exportación
-- Renderiza el formulario base y los datos superpuestos en un lienzo de 2481 × 3508 px, equivalente a A4 a 300 DPI.
-- Genera PNG mediante `Blob` e incluye metadatos físicos `pHYs` de 300 DPI.
-- Dibuja las marcas de selección como trazos vectoriales sobre las casillas originales.
-- Mantiene la fecha en el orden MM/DD/YYYY indicado por el formulario.
-- Corrige la vista de impresión para que el formulario se imprima completo en una página A4.
+La lista del mazo y los datos del jugador se procesan en el navegador. El código no implementa cuentas, almacenamiento remoto, analítica, cookies propias ni llamadas de red para transmitir esos datos. El navegador sí solicita al sitio los archivos estáticos necesarios (HTML, CSS, JavaScript y PNG del formulario), como en cualquier web. Descargar el PNG o imprimir/guardar PDF son acciones locales del navegador.
 
-## Límites conocidos
+## Alcance y límites
 
-- La detección de ACE SPEC se basa en una lista local de nombres de cartas en inglés. Una carta nueva o un nombre localizado puede no reconocerse.
-- No consulta una base de datos de cartas y no valida rotación, marcas de regulación, cartas prohibidas, reimpresiones legales ni la legalidad completa de Standard/Expanded.
-- Los mensajes de validación son una ayuda estructural; no sustituyen la comprobación del mazo en Pokémon TCG Live ni el criterio de un juez.
-- La división automática corresponde al formulario de temporada 2026 y debe revisarse si se reutiliza en otra temporada.
-- La exportación PDF usa el diálogo de impresión del navegador. Selecciona papel A4 y escala 100% si el navegador no respeta automáticamente los parámetros de impresión.
-
-## Tecnología y privacidad
-
-HTML, CSS y JavaScript sin frameworks. El formulario oficial en alta resolución está incrustado en `index.html`; puede abrirse como un único archivo. Los datos se procesan localmente en el navegador.
+La aplicación comprueba estructura del mazo, 60 cartas, encabezados, copias, ACE SPEC y Pokémon Radiante con reglas/listas locales. No consulta una base de datos ni garantiza la legalidad completa de Standard o Expanded.
 
 ## Aviso
 
-Proyecto independiente, no afiliado a The Pokémon Company International. Los nombres y materiales de Pokémon pertenecen a sus respectivos titulares. El formulario base conserva el aviso de reproducción que aparece en el documento proporcionado.
-
-
-## v0.4.1 — Ajuste de casillas de formato
-- El formato ya no aparece preseleccionado: el usuario debe elegir Standard o Expanded.
-- Corregida la posición de las marcas para centrarlas dentro de las casillas originales del formulario.
-- Se exige seleccionar un formato antes de exportar.
+Proyecto independiente y no afiliado a The Pokémon Company International. Los nombres y materiales de Pokémon pertenecen a sus respectivos titulares. El formulario base conserva el aviso de reproducción del documento de origen.
