@@ -77,7 +77,8 @@ const ACE_SPEC_NAMES=new Set([
  'Neo Upper Energy','Max Rod','Treasure Tracker'
 ].map(normalizeCardName));
 function isBasicEnergyName(name){
- return /^(?:basic\s+)?(?:grass|fire|water|lightning|psychic|fighting|darkness|metal|fairy)\s+energy$/i.test(name.trim())||/^energia\s+basica\s+(?:de\s+)?(?:planta|fuego|agua|rayo|psiquica|lucha|oscura|oscuridad|metal|metalica|hada)$/i.test(name.trim());
+ const normalized=normalizeCardName(name);
+ return /^(?:basic\s+)?(?:grass|fire|water|lightning|psychic|fighting|darkness|metal|fairy)\s+energy$/i.test(normalized)||/^energia\s+basica\s+(?:de\s+)?(?:planta|fuego|agua|rayo|psiquica|lucha|oscura|oscuridad|metal|metalica|hada)$/i.test(normalized);
 }
 function parseDeck(text){
  const out={
