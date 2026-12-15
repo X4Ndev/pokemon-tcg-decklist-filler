@@ -1,3 +1,10 @@
+## v0.4.1 — Corrección de casillas de formato
+
+- El formulario ya no marca Standard automáticamente al abrirse.
+- El usuario debe elegir explícitamente Standard o Expanded.
+- Ajustadas las coordenadas de las marcas vectoriales para que queden centradas dentro de los cuadrados impresos.
+- La exportación se bloquea mientras no se seleccione un formato.
+
 # Changelog
 
 ## v0.4.0 — Fase 4: calidad de exportación
