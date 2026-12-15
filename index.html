@@ -24,14 +24,14 @@ canvas{width:min(100%,760px);height:auto;background:#fff;box-shadow:0 3px 18px #
  canvas{display:block;width:210mm;height:297mm;max-width:none;margin:0;background:#fff;box-shadow:none}
 }
 </style></head><body>
-<header><h1>Rellenador de listas Pokémon TCG 2026</h1><p>Completa el formulario oficial a partir de una lista pegada.</p></header>
+<header><h1>Rellenador de listas Pokémon TCG 2026</h1><p>Completa el formulario oficial a partir de una lista pegada. Versión 0.4.1.</p></header>
 <main>
 <section class="panel">
 <h2>Datos del jugador</h2>
 <div class="field"><label>Player Name</label><input id="player" placeholder="Nombre y apellido"></div>
 <div class="grid">
 <div class="field"><label>Player ID</label><input id="pid" placeholder="ID"></div>
-<div class="field"><label>Formato</label><select id="format"><option>Standard</option><option>Expanded</option></select></div>
+<div class="field"><label>Formato</label><select id="format"><option value="" selected disabled>Selecciona formato</option><option value="Standard">Standard</option><option value="Expanded">Expanded</option></select></div>
 </div>
 <div class="grid">
 <div class="field"><label>Fecha de nacimiento</label><input id="dob" type="date"></div>
@@ -153,9 +153,10 @@ function fit(t,x,y,max,size=8,bold=false){
  ctx.save();let s=size;ctx.font=(bold?'bold ':'')+(s*SCALE)+'px Arial';while(ctx.measureText(t).width>max*SCALE&&s>5){s-=.3;ctx.font=(bold?'bold ':'')+(s*SCALE)+'px Arial'}ctx.fillStyle='#111';ctx.textBaseline='middle';ctx.fillText(t,x*SCALE,y*SCALE);ctx.restore();
 }
 function markCheckbox(x,y){
- // The official form already has the empty square; draw only a clean vector tick.
- ctx.save();ctx.strokeStyle='#111';ctx.lineWidth=0.85*SCALE;ctx.lineCap='round';ctx.lineJoin='round';
- ctx.beginPath();ctx.moveTo((x-2.15)*SCALE,(y+0.1)*SCALE);ctx.lineTo((x-0.35)*SCALE,(y+1.8)*SCALE);ctx.lineTo((x+2.45)*SCALE,(y-2.25)*SCALE);ctx.stroke();ctx.restore();
+ // El formulario oficial ya contiene el cuadrado vacío. Esta marca se dibuja
+ // dentro de su área interior, con coordenadas centradas sobre la casilla.
+ ctx.save();ctx.strokeStyle='#111';ctx.lineWidth=0.9*SCALE;ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo((x-2.0)*SCALE,(y-0.1)*SCALE);ctx.lineTo((x-0.55)*SCALE,(y+1.35)*SCALE);ctx.lineTo((x+2.0)*SCALE,(y-2.0)*SCALE);ctx.stroke();ctx.restore();
 }
 function getPlayerChecks(){
  const errors=[],warnings=[];
@@ -163,6 +164,8 @@ function getPlayerChecks(){
  const playerId=$('pid').value.trim();
  const dob=$('dob').value;
  const division=$('division').value;
+ const format=$('format').value;
+ if(!format)errors.push('Selecciona el formato del torneo (Standard o Expanded).');
  if(!player)errors.push('Falta el nombre del jugador.');
  if(!playerId)errors.push('Falta el Player ID.');
  if(!dob)errors.push('Falta la fecha de nacimiento.');
@@ -255,8 +258,8 @@ function draw(){
   fit(yy,694,99,34,7.5,true);
  }
  const fmt=$('format').value;
- if(fmt==='Standard')markCheckbox(188,68);
- if(fmt==='Expanded')markCheckbox(253,68);
+ if(fmt==='Standard')markCheckbox(193.2,67.8);
+ if(fmt==='Expanded')markCheckbox(257.0,67.8);
  const div=$('division').value;
  if(div==='Junior Division')markCheckbox(478,148);
  if(div==='Senior Division')markCheckbox(478,165);
