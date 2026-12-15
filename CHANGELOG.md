@@ -1,3 +1,12 @@
+# Historial de cambios
+
+## v1.0.0 — Primera versión estable (2026-12-15)
+
+- Se declara DeckListo como primera versión estable para uso público.
+- Se consolida el flujo principal: pegar una lista, completar los datos del jugador, revisar avisos y exportar el formulario.
+- Se documentan las comprobaciones disponibles, los límites de validación y el tratamiento local de los datos.
+- No se añaden funciones nuevas ni se modifica la lógica de la aplicación en este lanzamiento.
+
 ## v0.5.1 — Identidad visual DeckListo
 
 - Sustituido el nombre genérico por **DeckListo** en el título de la pestaña y el encabezado.
@@ -5,20 +14,40 @@
 - Añadida firma discreta «By Alejandro» al pie de la aplicación; se oculta en impresión.
 - No se modificó la lógica de lectura, validación ni exportación.
 
-# Changelog
-
-## v0.5.0 — Fase 5: preparación de publicación
+## v0.5.0 — Preparación de publicación
 
 - Separados HTML, CSS y JavaScript en archivos independientes.
 - Añadidos `netlify.toml` para publicar desde la raíz y `_headers` con cabeceras básicas de seguridad.
 - Extraído el fondo del formulario a `assets/formulario-oficial-2026.png`, conservando 2481 × 3508 px y 300 DPI.
 - Añadida documentación de estructura, despliegue estático y privacidad.
-- Los datos del jugador y la lista no se transmiten a servicios remotos mediante el código de la aplicación.
 
 ## v0.4.1 — Corrección de casillas de formato
 
 - El formulario ya no marca Standard automáticamente al abrirse.
 - El usuario debe elegir Standard o Expanded.
-- Ajustadas las coordenadas de las marcas vectoriales para que queden centradas dentro de los cuadrados impresos.
+- Ajustadas las coordenadas de las marcas vectoriales.
 - La exportación se bloquea mientras no se seleccione un formato.
 
+## v0.4.0 — Calidad de exportación
+
+- Exportación PNG en tamaño A4 a 300 DPI.
+- Mejoras en la impresión y guardado como PDF.
+- Ajustes en fechas y marcas del formulario.
+
+## v0.3.0 — Validaciones
+
+- Añadidas comprobaciones del total de 60 cartas y de las cantidades declaradas.
+- Añadidos límites de copias, ACE SPEC y Pokémon Radiante.
+- Validación de datos obligatorios y fecha de nacimiento.
+- Sugerencia de división por edad, editable por el usuario.
+
+## v0.2.0 — Organización de tablas
+
+- Agrupación de cartas Trainer y Energy repetidas.
+- Límites de filas según la capacidad del formulario.
+- Mejoras en la lectura de nombres y detalles de impresión.
+
+## v0.1.0 — Primera versión funcional
+
+- Lectura de listas pegadas con secciones Pokémon, Trainer y Energy.
+- Organización inicial de las cartas en el formulario de registro.
