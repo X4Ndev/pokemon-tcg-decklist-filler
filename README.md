@@ -1,33 +1,63 @@
 # DeckListo — Pokémon TCG
 
-**Versión 0.5.1 — Identidad visual DeckListo.**
+**Versión 1.0.0 — Primera versión estable.**
 
-**DeckListo** es una aplicación web estática para preparar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista pegada.\n\n*Tu mazo, listo para el torneo.*\n\nCreado por Alejandro.
+**DeckListo** es una aplicación web estática que ayuda a preparar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista copiada y pegada desde Limitless o Pokémon TCG Live.
 
-## Estructura
+*Tu mazo, listo para el torneo.*
 
-- `index.html`: interfaz y formulario.
-- `styles.css`: estilos de pantalla e impresión A4.
-- `app.js`: lectura de listas, validaciones, composición del formulario y exportación.
-- `assets/formulario-oficial-2026.png`: fondo del formulario en 2481 × 3508 px a 300 DPI.
-- `netlify.toml`: configuración de publicación estática desde la raíz.
-- `_headers`: cabeceras básicas de seguridad para Netlify.
+Creado por Alejandro.
 
-## Ejecutar localmente
+## Cómo usarlo
 
-Descarga la carpeta completa y abre `index.html` en un navegador moderno. Los archivos deben conservar esta estructura relativa.
+1. Completa el nombre del jugador, Player ID y fecha de nacimiento.
+2. Selecciona el formato correspondiente: Standard o Expanded.
+3. Pega la lista completa del mazo, con las secciones Pokémon, Trainer y Energy.
+4. Revisa los avisos y la vista previa del formulario.
+5. Descarga el formulario como PNG o utiliza la opción de imprimir/guardar como PDF.
 
-## Despliegue en Netlify
+## Qué comprueba
 
-El proyecto es estático: publica la carpeta raíz del proyecto, donde está `index.html`. No necesita comando de build, funciones serverless, base de datos ni variables de entorno. La configuración está en `netlify.toml` (`publish = "."`).
+- Estructura y lectura de las secciones Pokémon, Trainer y Energy.
+- Coincidencia entre las cantidades declaradas y las cartas leídas.
+- Total de 60 cartas.
+- Máximo de cuatro copias por nombre de carta, con excepción de las Energías Básicas.
+- Límite de una carta ACE SPEC y un Pokémon Radiante.
+- Datos obligatorios del jugador y fecha de nacimiento.
+- Capacidad máxima de filas disponible en el formulario.
 
-## Privacidad
-
-La lista del mazo y los datos del jugador se procesan en el navegador. El código no implementa cuentas, almacenamiento remoto, analítica, cookies propias ni llamadas de red para transmitir esos datos. El navegador sí solicita al sitio los archivos estáticos necesarios (HTML, CSS, JavaScript y PNG del formulario), como en cualquier web. Descargar el PNG o imprimir/guardar PDF son acciones locales del navegador.
+Estas comprobaciones ayudan a detectar errores de transcripción y formato; no sustituyen la revisión del mazo por parte del jugador.
 
 ## Alcance y límites
 
-La aplicación comprueba estructura del mazo, 60 cartas, encabezados, copias, ACE SPEC y Pokémon Radiante con reglas/listas locales. No consulta una base de datos ni garantiza la legalidad completa de Standard o Expanded.
+DeckListo **no es un verificador completo de legalidad**. No consulta una base de datos de cartas y no garantiza la legalidad de un mazo en Standard o Expanded. En particular, no verifica rotación, cartas prohibidas ni todas las reglas vigentes. La detección de ACE SPEC utiliza nombres en inglés incluidos localmente, por lo que nombres localizados o cartas futuras podrían no reconocerse.
+
+El usuario es responsable de revisar que la lista sea correcta y legal para el evento.
+
+## Privacidad
+
+La lista del mazo y los datos del jugador se procesan en el navegador. La aplicación no implementa cuentas, almacenamiento remoto, analítica, cookies propias ni llamadas de red para transmitir esos datos. El navegador descarga los archivos estáticos necesarios para mostrar la página. La exportación PNG y la impresión/guardado en PDF se realizan desde el navegador.
+
+## Ejecutar localmente
+
+Descarga la carpeta completa y abre `index.html` en un navegador moderno. Conserva la estructura de archivos:
+
+- `index.html`: interfaz.
+- `styles.css`: estilos de pantalla e impresión A4.
+- `app.js`: lectura de listas, validaciones, composición y exportación.
+- `assets/formulario-oficial-2026.png`: imagen base del formulario, 2481 × 3508 px a 300 DPI.
+- `netlify.toml`: configuración de publicación estática.
+- `_headers`: cabeceras de seguridad para Netlify.
+
+## Despliegue
+
+El proyecto es estático y se publica desde la carpeta raíz (`publish = "."` en `netlify.toml`). No requiere comando de build, funciones serverless, base de datos ni variables de entorno.
+
+Sitio publicado: https://decklisto.netlify.app/
+
+## Versión
+
+La versión estable actual es **1.0.0**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
 
 ## Aviso
 
