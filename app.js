@@ -36,7 +36,10 @@ const ACE_SPEC_NAMES=new Set([
 ].map(normalizeCardName));
 function isBasicEnergyName(name){
  const normalized=normalizeCardName(name);
- return /^(?:basic\s+)?(?:grass|fire|water|lightning|psychic|fighting|darkness|metal|fairy)\s+energy$/i.test(normalized)||/^energia\s+basica\s+(?:de\s+)?(?:planta|fuego|agua|rayo|psiquica|lucha|oscura|oscuridad|metal|metalica|hada)$/i.test(normalized);
+ // Acepta nombres completos y la notación abreviada de las listas (por ejemplo, Basic {D} Energy).
+ return /^(?:basic\s+)?(?:grass|fire|water|lightning|psychic|fighting|darkness|metal|fairy)\s+energy$/i.test(normalized)
+  ||/^basic\s+\{[a-z]\}\s+energy$/i.test(normalized)
+  ||/^energia\s+basica\s+(?:de\s+)?(?:planta|fuego|agua|rayo|psiquica|lucha|oscura|oscuridad|metal|metalica|hada)$/i.test(normalized);
 }
 function parseDeck(text){
  const out={
