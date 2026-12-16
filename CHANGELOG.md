@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v1.0.1 — Corrección de Energías Básicas (2026-12-16)
+
+- Reconoce las Energías Básicas escritas con la notación abreviada entre llaves, como `Basic {D} Energy`.
+- Mantiene las Energías Especiales, como `Shadow {D} Energy`, sujetas al límite general de cuatro copias.
+- No modifica el diseño ni el flujo de uso de la aplicación.
+
 ## v1.0.0 — Primera versión estable (2026-12-15)
 
 - Se declara DeckListo como primera versión estable para uso público.
