@@ -1,6 +1,6 @@
 # DeckListo — Pokémon TCG
 
-**Versión 1.0.0 — Primera versión estable.**
+**Versión 1.0.1 — Corrección de reconocimiento de Energías Básicas.**
 
 **DeckListo** es una aplicación web estática que ayuda a preparar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista copiada y pegada desde Limitless o Pokémon TCG Live.
 
@@ -57,7 +57,7 @@ Sitio publicado: https://decklisto.netlify.app/
 
 ## Versión
 
-La versión estable actual es **1.0.0**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
+La versión estable actual es **1.0.1**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
 
 ## Aviso
 
