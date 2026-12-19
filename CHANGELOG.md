@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## v1.0.3 — Ampliación de filas Pokémon (2026-12-19)
+
+- Aumentado de 10 a 11 el máximo de filas Pokémon del formulario.
+- Ajustado el renderizado para mostrar la fila adicional.
+- Se mantiene el límite original de 18 filas Trainer y 4 filas Energy.
+
 ## v1.0.2 — Compatibilidad con encabezados en español (2026-12-19)
 
 - Reconoce las secciones `Entrenador` y `Energía`, además de `Trainer` y `Energy`.
