@@ -153,7 +153,7 @@ function getDeckChecks(g){
    errors.push(`${label}: el encabezado indica ${declared}, pero se leyeron ${sum(g[key])} cartas en ${parsedRows} filas.`);
   }
  }
- if(g.pokemon.length>10)errors.push(`Pokémon: ${g.pokemon.length} filas; el formulario admite 10.`);
+ if(g.pokemon.length>11)errors.push(`Pokémon: ${g.pokemon.length} filas; el formulario admite 11.`);
  if(g.trainer.length>18)errors.push(`Trainer: ${g.trainer.length} filas después de agrupar; el formulario admite 18.`);
  if(g.energy.length>4)errors.push(`Energy: ${g.energy.length} filas después de agrupar; el formulario admite 4.`);
  for(const issue of g.issues)errors.push(`Línea ${issue.line}: ${issue.reason}`);
@@ -231,7 +231,7 @@ function draw(){
    }else fit(item.name,375,y,425,8.5,true);
   });
  };
- drawRows(g.pokemon,'pokemon',247,16.6,10);
+ drawRows(g.pokemon,'pokemon',247,16.6,11);
  drawRows(g.trainer,'trainer',480,16.8,18);
  drawRows(g.energy,'energy',844,16.8,4);
 
