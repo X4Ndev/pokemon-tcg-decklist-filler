@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## v1.0.2 — Compatibilidad con encabezados en español (2026-12-19)
+
+- Reconoce las secciones `Entrenador` y `Energía`, además de `Trainer` y `Energy`.
+- Reconoce la línea informativa `Cartas totales: 60`.
+- Los números declarados en los encabezados pueden representar la cantidad de cartas o la cantidad de filas de la sección.
+- Corregida la clasificación de Energías Básicas abreviadas al procesar listas con encabezados en español.
+
 ## v1.0.1 — Corrección de Energías Básicas (2026-12-16)
 
 - Reconoce las Energías Básicas escritas con la notación abreviada entre llaves, como `Basic {D} Energy`.
