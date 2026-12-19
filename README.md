@@ -1,6 +1,6 @@
 # DeckListo — Pokémon TCG
 
-**Versión 1.0.2 — Compatibilidad con encabezados en español.**
+**Versión 1.0.3 — Ampliación de filas Pokémon.**
 
 **DeckListo** es una aplicación web estática que ayuda a preparar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista copiada y pegada desde Limitless o Pokémon TCG Live.
 
@@ -24,7 +24,7 @@ Creado por Alejandro.
 - Máximo de cuatro copias por nombre de carta, con excepción de las Energías Básicas.
 - Límite de una carta ACE SPEC y un Pokémon Radiante.
 - Datos obligatorios del jugador y fecha de nacimiento.
-- Capacidad máxima de filas disponible en el formulario.
+- Capacidad máxima de filas disponible en el formulario: 11 Pokémon, 18 Entrenadores y 4 Energías.
 
 Estas comprobaciones ayudan a detectar errores de transcripción y formato; no sustituyen la revisión del mazo por parte del jugador.
 
@@ -57,7 +57,7 @@ Sitio publicado: https://decklisto.netlify.app/
 
 ## Versión
 
-La versión estable actual es **1.0.2**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
+La versión estable actual es **1.0.3**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
 
 ## Aviso
 
