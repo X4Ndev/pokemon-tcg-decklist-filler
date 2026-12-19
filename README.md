@@ -1,6 +1,6 @@
 # DeckListo — Pokémon TCG
 
-**Versión 1.0.1 — Corrección de reconocimiento de Energías Básicas.**
+**Versión 1.0.2 — Compatibilidad con encabezados en español.**
 
 **DeckListo** es una aplicación web estática que ayuda a preparar el formulario de registro de mazo Pokémon TCG 2026 a partir de una lista copiada y pegada desde Limitless o Pokémon TCG Live.
 
@@ -12,7 +12,7 @@ Creado por Alejandro.
 
 1. Completa el nombre del jugador, Player ID y fecha de nacimiento.
 2. Selecciona el formato correspondiente: Standard o Expanded.
-3. Pega la lista completa del mazo, con las secciones Pokémon, Trainer y Energy.
+3. Pega la lista completa del mazo, con las secciones Pokémon, Trainer/Entrenador y Energy/Energía.
 4. Revisa los avisos y la vista previa del formulario.
 5. Descarga el formulario como PNG o utiliza la opción de imprimir/guardar como PDF.
 
@@ -57,7 +57,7 @@ Sitio publicado: https://decklisto.netlify.app/
 
 ## Versión
 
-La versión estable actual es **1.0.1**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
+La versión estable actual es **1.0.2**. Los cambios se registran en [CHANGELOG.md](CHANGELOG.md).
 
 ## Aviso
 
