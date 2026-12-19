@@ -53,14 +53,15 @@ function parseDeck(text){
   const raw=lines[i].trim();
   if(!raw)continue;
 
-  // Permite encabezados con cantidad, sin cantidad y con/sin dos puntos.
-  const header=raw.match(/^(pok[eé]mon|trainer|energy)(?:\s*:\s*|\s+)?(\d+)?\s*$/i);
+  // Acepta encabezados en inglés y español, con cantidad opcional.
+  const header=raw.match(/^(pok[eé]mon|trainer|entrenador(?:es)?|energy|energ[ií]a(?:s)?)(?:\s*:\s*|\s+)?(\d+)?\s*$/i);
   if(header){
-   section=/^pok/i.test(header[1])?'pokemon':/^trainer/i.test(header[1])?'trainer':'energy';
+   const label=header[1].toLocaleLowerCase('es');
+   section=/^pok/i.test(label)?'pokemon':/^(trainer|entrenador)/i.test(label)?'trainer':'energy';
    out.declared[section]=header[2]===undefined?null:Number(header[2]);
    continue;
   }
-  if(/^total\s+cards?\s*:/i.test(raw))continue;
+  if(/^(?:total\s+cards?|cartas\s+totales)\s*:/i.test(raw))continue;
 
   const cardLine=raw.match(/^(\d+)\s+(.+)$/);
   if(!cardLine){
@@ -146,9 +147,10 @@ function getDeckChecks(g){
  if(total!==60)errors.push(`El mazo suma ${total} ${total===1?'carta':'cartas'}; debe tener exactamente 60.`);
  for(const key of ['pokemon','trainer','energy']){
   const declared=g.declared[key];
-  if(declared!==null&&declared!==sum(g[key])){
-   const label=key==='pokemon'?'Pokémon':key==='trainer'?'Trainer':'Energy';
-   errors.push(`${label}: el encabezado indica ${declared}, pero se leyeron ${sum(g[key])}.`);
+  const parsedRows=g.validationEntries.filter(item=>item.category===key).length;
+  if(declared!==null&&declared!==sum(g[key])&&declared!==parsedRows){
+   const label=key==='pokemon'?'Pokémon':key==='trainer'?'Entrenador':'Energía';
+   errors.push(`${label}: el encabezado indica ${declared}, pero se leyeron ${sum(g[key])} cartas en ${parsedRows} filas.`);
   }
  }
  if(g.pokemon.length>10)errors.push(`Pokémon: ${g.pokemon.length} filas; el formulario admite 10.`);
